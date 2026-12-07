@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.72](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-v0.15.71...mcp-hangar-v0.15.72) (2026-12-07)
+
+
+### Fixed
+
+* **hangar:** default the mcp-hangar chart to core image 2.41.0 ([d4f1e0c](https://github.com/mcp-hangar/helm-charts/commit/d4f1e0c2ffe7550644c864297cd5ce3b36aaf9d0))
+
 ## [0.15.71](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-v0.15.70...mcp-hangar-v0.15.71) (2026-12-02)
 
 
