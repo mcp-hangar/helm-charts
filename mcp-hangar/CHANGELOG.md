@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.73](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-v0.15.72...mcp-hangar-v0.15.73) (2026-12-12)
+
+
+### Added
+
+* **hangar:** admit only a gateway to the service port behind kube-agentic-networking ([#437](https://github.com/mcp-hangar/helm-charts/issues/437)) ([99386fd](https://github.com/mcp-hangar/helm-charts/commit/99386fdcd2bab22c3a2b75ac43e00333fbaae4d6)), closes [#436](https://github.com/mcp-hangar/helm-charts/issues/436)
+
 ## [0.15.72](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-v0.15.71...mcp-hangar-v0.15.72) (2026-12-07)
 
 
