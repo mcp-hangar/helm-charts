@@ -211,6 +211,15 @@ jobs:
         if: matrix.chart == 'mcp-hangar'
         run: python3 scripts/check_config_sections.py helm
 
+      # Behind a gateway that enforces its own access policy, a pod that reaches
+      # the Service directly skips that policy (mcp-hangar/mcp-hangar#2310).
+      # kubeconform sees a valid NetworkPolicy either way; this reads back who
+      # its ingress rules admit, default and networkPolicy.gatewayOnly shapes,
+      # and checks that a gateway-only shape that admits more fails to render.
+      - name: NetworkPolicy ingress (release namespace, or the gateway only)
+        if: matrix.chart == 'mcp-hangar'
+        run: python3 scripts/check_network_policy.py helm
+
       # The operator chart defaulted to one replica and a budget of
       # `minAvailable: 1`, which no drain can satisfy (#316). Neither
       # `helm lint` nor kubeconform can see that: it is a relation between the
