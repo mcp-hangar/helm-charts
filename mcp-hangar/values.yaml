@@ -384,6 +384,28 @@ networkPolicy:
   monitoringNamespace: monitoring
   # Additional ingress rules (appended as-is; use to allow other namespaces/peers)
   additionalIngress: []
+  # Admit only a gateway's pods to the service port, for Hangar as the backend
+  # of a gateway that enforces its own access policy, such as the XBackend of a
+  # kube-agentic-networking Gateway (docs cookbook 26). Without it any pod in
+  # the release namespace reaches Hangar directly and skips that policy.
+  #
+  # Enabled, it replaces the release-namespace rule with one for the gateway's
+  # pods, plus one for the chart's helm test pod (it asks /health/ready only).
+  # Pods are matched by label, so whoever can create pods with these labels in
+  # those namespaces is admitted too. Hangar still authenticates every caller.
+  #
+  # The render fails when enabled with an empty podSelector (it would match
+  # every pod), with allowMonitoring on (that rule opens /mcp to the monitoring
+  # namespace), or without config.trustedHosts (the gateway forwards its own
+  # address as Host, which Hangar refuses unless it is listed there).
+  # Approvers that call the REST API directly go in additionalIngress.
+  gatewayOnly:
+    enabled: false
+    # Labels of the gateway's pods. For kube-agentic-networking:
+    #   gateway.networking.k8s.io/gateway-name: <gateway name>
+    podSelector: {}
+    # Namespace the gateway's pods run in. Empty: the release namespace.
+    namespace: ""
   # Allow egress to any pod in the release namespace (all ports/protocols).
   # Covers co-located MCP backends (mcp_servers.*.mode: remote endpoints running
   # in this namespace) as well as the helm-test connection hook pod reaching the

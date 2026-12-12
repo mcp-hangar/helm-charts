@@ -183,6 +183,35 @@ answers `400 Invalid host header` from a pod that is Ready.
 
 Full recipe: [Running more than one replica](https://mcp-hangar.io/docs/cookbook/25-multiple-replicas).
 
+### Behind a gateway with its own access policy
+
+When Hangar is the backend of a gateway that enforces its own access policy,
+such as the `XBackend` of a kube-agentic-networking `Gateway`, a pod that calls
+Hangar's Service directly skips that policy. The default NetworkPolicy admits
+the whole release namespace. Narrow it to the gateway's pods:
+
+```yaml
+config:
+  trustedHosts:
+    - agents-gw.example.internal:10001   # the gateway forwards its own address as Host
+networkPolicy:
+  allowMonitoring: false                 # that rule would open /mcp to the monitoring namespace
+  gatewayOnly:
+    enabled: true
+    podSelector:
+      gateway.networking.k8s.io/gateway-name: agents-gw
+    namespace: agent-gateway             # empty: the release namespace
+```
+
+The chart's `helm test` pod is admitted as well. Approvers that call the REST
+API directly go in `networkPolicy.additionalIngress`. The render fails with an
+empty `podSelector`, with `allowMonitoring` on, or without trusted hosts. Pods
+are matched by label, so the policy is only as strong as control over who can
+create pods with those labels in that namespace; Hangar still authenticates
+every caller.
+
+Full recipe: [Hangar as the XBackend behind kube-agentic-networking](https://mcp-hangar.io/docs/cookbook/26-kube-agentic-networking-xbackend).
+
 ### Graceful Shutdown
 
 A rollout stops each pod with a `preStop` sleep first, so the pod leaves the
@@ -399,6 +428,9 @@ releases in one namespace now share this `job`, and are told apart by
 | truncation.enabled | bool | `false` | Render a `truncation:` block into config.yaml (core 2.12.0+). Off emits nothing |
 | truncation.cacheDriver | string | `memory` | Continuation cache backend: `memory` (per-replica) or `redis` |
 | truncation.redisUrl | string | `""` | External Redis URL for the continuation cache. Required when cacheDriver is `redis` — the render fails without it |
+| networkPolicy.gatewayOnly.enabled | bool | `false` | Admit only a gateway's pods (and the chart's helm test pod) to the service port, instead of the whole release namespace. For Hangar as the backend of a gateway with its own access policy. The render fails with an empty `podSelector`, with `allowMonitoring` on, or with no trusted hosts |
+| networkPolicy.gatewayOnly.podSelector | object | `{}` | Labels of the gateway's pods, e.g. `gateway.networking.k8s.io/gateway-name: <name>` for kube-agentic-networking |
+| networkPolicy.gatewayOnly.namespace | string | `""` | Namespace of the gateway's pods. Empty: the release namespace |
 | serviceMonitor.enabled | bool | `false` | Enable Prometheus ServiceMonitor |
 
 ## Helm versions
