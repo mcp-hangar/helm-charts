@@ -1,3 +1,7 @@
+{{- $gw := .Values.networkPolicy.gatewayOnly | default dict }}
+{{- if $gw.enabled }}
+{{- include "mcp-hangar.validateGatewayOnly" . }}
+{{- end }}
 {{- if .Values.networkPolicy.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -13,6 +17,30 @@ spec:
     - Ingress
     - Egress
   ingress:
+    {{- if $gw.enabled }}
+    # Gateway-only: the gateway's pods, in their namespace, and nothing else in
+    # the release namespace. A pod that reaches the Service directly would skip
+    # the gateway's access policy.
+    - ports:
+        - port: {{ .Values.service.port }}
+          protocol: TCP
+      from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $gw.namespace | default .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- toYaml $gw.podSelector | nindent 14 }}
+    # The chart's own helm test pod, which only asks /health/ready.
+    - ports:
+        - port: {{ .Values.service.port }}
+          protocol: TCP
+      from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ .Release.Name }}
+              app.kubernetes.io/component: test-connection
+    {{- else }}
     # Allow HTTP traffic on the service port, scoped to the release namespace
     - ports:
         - port: {{ .Values.service.port }}
@@ -21,6 +49,7 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: {{ .Release.Namespace }}
+    {{- end }}
     {{- if .Values.networkPolicy.allowMonitoring }}
     # Allow Prometheus scraping from the monitoring namespace
     - ports:
