@@ -3,7 +3,7 @@ name: mcp-hangar
 description: MCP gateway with tool pinning and approvals
 type: application
 kubeVersion: ">=1.25.0-0"
-appVersion: "2.42.0"
+appVersion: "2.43.0"
 version: 0.15.74
 home: https://mcp-hangar.io
 sources:
