@@ -54,7 +54,7 @@
       "gridPos": { "h": 4, "w": 4, "x": 8, "y": 1 },
       "id": 4,
       "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } },
-      "targets": [{ "expr": "sum(rate(mcp_hangar_tool_call_errors_total{mcp_server=~\"$mcp_server\"}[5m])) / (sum(rate(mcp_hangar_tool_calls_total{mcp_server=~\"$mcp_server\"}[5m])) + 0.001)", "legendFormat": "Error Rate", "refId": "A" }],
+      "targets": [{ "expr": "sum(rate(mcp_hangar_tool_call_errors_total{mcp_server=~\"$mcp_server\"}[5m])) / (sum(rate(mcp_hangar_tool_calls_total{mcp_server=~\"$mcp_server\", status=~\"success|error\"}[5m])) + 0.001)", "legendFormat": "Error Rate", "refId": "A" }],
       "title": "Error Rate",
       "type": "stat"
     },
@@ -104,7 +104,8 @@
       "options": { "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom" }, "tooltip": { "mode": "multi", "sort": "desc" } },
       "targets": [
         { "expr": "sum(rate(mcp_hangar_tool_calls_total{mcp_server=~\"$mcp_server\", status=\"success\"}[5m])) by (tool)", "legendFormat": "{{ tool }} (success)", "refId": "A" },
-        { "expr": "sum(rate(mcp_hangar_tool_calls_total{mcp_server=~\"$mcp_server\", status=\"error\"}[5m])) by (tool)", "legendFormat": "{{ tool }} (error)", "refId": "B" }
+        { "expr": "sum(rate(mcp_hangar_tool_calls_total{mcp_server=~\"$mcp_server\", status=\"error\"}[5m])) by (tool)", "legendFormat": "{{ tool }} (error)", "refId": "B" },
+        { "expr": "sum(rate(mcp_hangar_tool_calls_total{mcp_server=~\"$mcp_server\", status=\"input_required\"}[5m])) by (tool)", "legendFormat": "{{ tool }} (input required)", "refId": "C" }
       ],
       "title": "Request Rate by Tool",
       "type": "timeseries"

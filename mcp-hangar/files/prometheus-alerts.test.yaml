@@ -115,3 +115,44 @@ tests:
       - eval_time: 10m
         alertname: MCPHangarProviderDead
         exp_alerts: []
+
+  # 15 of 100 decided calls fail, among 900 the upstream answered with a
+  # question. Over every call that is 1.5% and pages nobody (#445).
+  - interval: 1m
+    name: input_required calls do not dilute the error rate
+    input_series:
+      - series: 'mcp_hangar_tool_calls_total{mcp_server="notes",tool="ask",status="success"}'
+        values: "0+85x15"
+      - series: 'mcp_hangar_tool_calls_total{mcp_server="notes",tool="ask",status="error"}'
+        values: "0+15x15"
+      - series: 'mcp_hangar_tool_calls_total{mcp_server="notes",tool="ask",status="input_required"}'
+        values: "0+900x15"
+      - series: 'mcp_hangar_tool_call_errors_total{mcp_server="notes",tool="ask",error_type="TimeoutError"}'
+        values: "0+15x15"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: MCPHangarHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+            exp_annotations:
+              summary: "Tool call error rate > 10%"
+              description: "Error rate: 14.99%"
+              runbook_url: "https://mcp-hangar.io/docs/runbooks/high-error-rate"
+
+  # And they are not errors: many questions and few failures page nobody.
+  - interval: 1m
+    name: input_required calls are not errors
+    input_series:
+      - series: 'mcp_hangar_tool_calls_total{mcp_server="notes",tool="ask",status="success"}'
+        values: "0+95x15"
+      - series: 'mcp_hangar_tool_calls_total{mcp_server="notes",tool="ask",status="error"}'
+        values: "0+5x15"
+      - series: 'mcp_hangar_tool_calls_total{mcp_server="notes",tool="ask",status="input_required"}'
+        values: "0+900x15"
+      - series: 'mcp_hangar_tool_call_errors_total{mcp_server="notes",tool="ask",error_type="TimeoutError"}'
+        values: "0+5x15"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: MCPHangarHighErrorRate
+        exp_alerts: []
