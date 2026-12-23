@@ -81,7 +81,7 @@
       "gridPos": { "h": 5, "w": 6, "x": 6, "y": 6 },
       "id": 12,
       "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } },
-      "targets": [{ "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) / (sum(rate(mcp_hangar_tool_calls_total[5m])) + 0.001)", "legendFormat": "Error Rate", "refId": "A" }],
+      "targets": [{ "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) / (sum(rate(mcp_hangar_tool_calls_total{status=~\"success|error\"}[5m])) + 0.001)", "legendFormat": "Error Rate", "refId": "A" }],
       "title": "Error Rate",
       "description": "Alert threshold: 10%",
       "type": "stat"
@@ -122,7 +122,7 @@
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
       "id": 21,
       "options": { "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom" }, "tooltip": { "mode": "multi", "sort": "desc" } },
-      "targets": [{ "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) by (mcp_server) / (sum(rate(mcp_hangar_tool_calls_total[5m])) by (mcp_server) + 0.001)", "legendFormat": "{{ mcp_server }}", "refId": "A" }],
+      "targets": [{ "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) by (mcp_server) / (sum(rate(mcp_hangar_tool_calls_total{status=~\"success|error\"}[5m])) by (mcp_server) + 0.001)", "legendFormat": "{{ mcp_server }}", "refId": "A" }],
       "title": "Error Rate by Provider (threshold: 10%)",
       "type": "timeseries"
     },

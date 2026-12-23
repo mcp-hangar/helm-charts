@@ -25,11 +25,14 @@ groups:
           runbook_url: "https://mcp-hangar.io/docs/runbooks/not-responding"
 
       # --- Error Rate ---
+      # Over the calls that succeeded or failed. A call the upstream answered
+      # with a question (`status="input_required"`) did neither, so it must not
+      # dilute the rate (#445).
       - alert: MCPHangarHighErrorRate
         expr: |
           (
             sum(rate(mcp_hangar_tool_call_errors_total[5m]))
-            / (sum(rate(mcp_hangar_tool_calls_total[5m])) + 0.001)
+            / (sum(rate(mcp_hangar_tool_calls_total{status=~"success|error"}[5m])) + 0.001)
           ) > 0.1
         for: 2m
         labels:

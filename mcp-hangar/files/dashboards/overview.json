@@ -179,7 +179,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) / (sum(rate(mcp_hangar_tool_calls_total[5m])) + 0.001)",
+          "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) / (sum(rate(mcp_hangar_tool_calls_total{status=~\"success|error\"}[5m])) + 0.001)",
           "legendFormat": "Error Rate",
           "refId": "A"
         }
@@ -276,6 +276,11 @@
           "expr": "sum(rate(mcp_hangar_tool_calls_total{status=\"error\"}[5m])) by (mcp_server)",
           "legendFormat": "{{ mcp_server }} (error)",
           "refId": "B"
+        },
+        {
+          "expr": "sum(rate(mcp_hangar_tool_calls_total{status=\"input_required\"}[5m])) by (mcp_server)",
+          "legendFormat": "{{ mcp_server }} (input required)",
+          "refId": "C"
         }
       ],
       "title": "Request Rate by Provider",
@@ -318,7 +323,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) by (mcp_server) / (sum(rate(mcp_hangar_tool_calls_total[5m])) by (mcp_server) + 0.001)",
+          "expr": "sum(rate(mcp_hangar_tool_call_errors_total[5m])) by (mcp_server) / (sum(rate(mcp_hangar_tool_calls_total{status=~\"success|error\"}[5m])) by (mcp_server) + 0.001)",
           "legendFormat": "{{ mcp_server }}",
           "refId": "A"
         }
