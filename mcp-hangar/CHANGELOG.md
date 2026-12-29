@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.75](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-v0.15.74...mcp-hangar-v0.15.75) (2026-12-23)
+
+
+### Fixed
+
+* **hangar:** account for input_required calls in the dashboards and the error-rate alert ([7c96480](https://github.com/mcp-hangar/helm-charts/commit/7c96480949147a5ac2e8f1f21af1023ec52bc611)), refs [#445](https://github.com/mcp-hangar/helm-charts/issues/445)
+* **hangar:** default the mcp-hangar chart to core image 2.43.0 ([c968343](https://github.com/mcp-hangar/helm-charts/commit/c968343b2b00faedf0cbba6dae83ad356d2290fb))
+
 ## [0.15.74](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-v0.15.73...mcp-hangar-v0.15.74) (2026-12-12)
 
 
