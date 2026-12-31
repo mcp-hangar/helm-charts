@@ -3,7 +3,7 @@ name: mcp-hangar-operator
 description: Kubernetes operator for MCP Hangar, managing MCP server lifecycle
   and egress policy
 type: application
-version: 0.12.58
+version: 0.12.59
 appVersion: "0.17.43"
 kubeVersion: ">=1.30.0-0"
 

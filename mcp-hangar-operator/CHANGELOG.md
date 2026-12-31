@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.59](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-operator-v0.12.58...mcp-hangar-operator-v0.12.59) (2026-12-31)
+
+
+### Fixed
+
+* **operator:** default the mcp-hangar-operator chart to operator image 0.17.43 ([47f5e1e](https://github.com/mcp-hangar/helm-charts/commit/47f5e1e84c94bd532ebb4fa1c9257043152b7cec))
+
 ## [0.12.58](https://github.com/mcp-hangar/helm-charts/compare/mcp-hangar-operator-v0.12.57...mcp-hangar-operator-v0.12.58) (2026-12-16)
 
 
